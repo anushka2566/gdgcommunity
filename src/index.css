@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary - Light gray for black theme */
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 10%;
+    
+    /* Google Red #EA4335 */
+    --google-red: 4 90% 58%;
+    --google-red-foreground: 0 0% 100%;
+    
+    /* Google Yellow #FBBC05 */
+    --google-yellow: 43 100% 50%;
+    --google-yellow-foreground: 0 0% 15%;
+    
+    /* Google Green #34A853 */
+    --google-green: 142 70% 43%;
+    --google-green-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 20%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 4 90% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 80%;
+
+    --radius: 0.75rem;
+
+    --gradient-google: linear-gradient(135deg, hsl(0, 0%, 20%), hsl(0, 0%, 10%));
+    --gradient-hero: linear-gradient(180deg, hsl(0, 0%, 8%), hsl(0, 0%, 5%));
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 40px hsl(0 0% 100% / 0.1);
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 10%;
+    
+    --google-red: 4 90% 58%;
+    --google-red-foreground: 0 0% 100%;
+    
+    --google-yellow: 43 100% 50%;
+    --google-yellow-foreground: 0 0% 15%;
+    
+    --google-green: 142 70% 43%;
+    --google-green-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 20%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 4 90% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 80%;
+
+    --gradient-google: linear-gradient(135deg, hsl(0, 0%, 20%), hsl(0, 0%, 10%));
+    --gradient-hero: linear-gradient(180deg, hsl(0, 0%, 8%), hsl(0, 0%, 5%));
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 40px hsl(0 0% 100% / 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
