@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+
+const db = supabase as any;
 import { User, Session } from "@supabase/supabase-js";
 
 export function useAuth() {
@@ -43,7 +45,7 @@ export function useAuth() {
   }, []);
 
   const checkAdminStatus = async (userId: string) => {
-    const { data } = await supabase
+    const { data } = await db
       .from("user_roles")
       .select("role")
       .eq("user_id", userId)

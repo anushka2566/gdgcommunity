@@ -12,6 +12,8 @@ import { toast } from "sonner";
 import { Plus, Heart, MessageCircle, User, Send } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
+const db = supabase as any;
+
 interface GalleryPost {
   id: string;
   image_url: string;
@@ -62,7 +64,7 @@ export default function NewGallery() {
   }, [user]);
 
   const fetchPosts = async () => {
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from("gallery_posts")
       .select(`
         *,
@@ -82,19 +84,16 @@ export default function NewGallery() {
       return;
     }
 
-    // Fetch likes and comments for each post
     const postsWithInteractions = await Promise.all(
-      data.map(async (post) => {
-        // Get likes count
-        const { count: likesCount } = await supabase
+      data.map(async (post: any) => {
+        const { count: likesCount } = await db
           .from("gallery_likes")
           .select("*", { count: "exact", head: true })
           .eq("post_id", post.id);
 
-        // Check if current user has liked
         let userHasLiked = false;
         if (user) {
-          const { data: userLike } = await supabase
+          const { data: userLike } = await db
             .from("gallery_likes")
             .select("id")
             .eq("post_id", post.id)
@@ -103,11 +102,9 @@ export default function NewGallery() {
           userHasLiked = !!userLike;
         }
 
-        // Get comments with resilient fetching
         let commentsData: any[] = [];
         
-        // Try to fetch with profile join first
-        const { data: joinedComments, error: joinError } = await supabase
+        const { data: joinedComments, error: joinError } = await db
           .from("gallery_comments")
           .select(`
             id,
@@ -124,25 +121,24 @@ export default function NewGallery() {
         if (!joinError && joinedComments) {
           commentsData = joinedComments;
         } else {
-          // Fallback: fetch comments without join and merge profiles separately
-          const { data: plainComments } = await supabase
+          const { data: plainComments } = await db
             .from("gallery_comments")
             .select("id, comment, created_at, user_id")
             .eq("post_id", post.id)
             .order("created_at", { ascending: false });
 
           if (plainComments && plainComments.length > 0) {
-            const userIds = [...new Set(plainComments.map((c) => c.user_id))];
-            const { data: profiles } = await supabase
+            const userIds = [...new Set(plainComments.map((c: any) => c.user_id))];
+            const { data: profiles } = await db
               .from("profiles")
               .select("user_id, display_name")
               .in("user_id", userIds);
 
             const profileMap = new Map(
-              profiles?.map((p) => [p.user_id, p.display_name]) || []
+              profiles?.map((p: any) => [p.user_id, p.display_name]) || []
             );
 
-            commentsData = plainComments.map((c) => ({
+            commentsData = plainComments.map((c: any) => ({
               ...c,
               profiles: {
                 display_name: profileMap.get(c.user_id) || "Member",
@@ -176,7 +172,6 @@ export default function NewGallery() {
       return;
     }
 
-    // Validate file size (10MB)
     if (imageFile.size > 10 * 1024 * 1024) {
       toast.error("Image must be less than 10MB");
       return;
@@ -185,7 +180,6 @@ export default function NewGallery() {
     setSubmitting(true);
 
     try {
-      // Upload image to storage
       const fileExt = imageFile.name.split('.').pop();
       const fileName = `${user.id}/${Date.now()}.${fileExt}`;
       
@@ -200,13 +194,11 @@ export default function NewGallery() {
         return;
       }
 
-      // Get public URL
       const { data: { publicUrl } } = supabase.storage
         .from('gallery-images')
         .getPublicUrl(fileName);
 
-      // Insert post
-      const { error } = await supabase
+      const { error } = await db
         .from("gallery_posts")
         .insert({
           user_id: user.id,
@@ -242,8 +234,7 @@ export default function NewGallery() {
     if (!post) return;
 
     if (post.userHasLiked) {
-      // Unlike
-      const { error } = await supabase
+      const { error } = await db
         .from("gallery_likes")
         .delete()
         .eq("post_id", postId)
@@ -253,8 +244,7 @@ export default function NewGallery() {
         fetchPosts();
       }
     } else {
-      // Like
-      const { error } = await supabase
+      const { error } = await db
         .from("gallery_likes")
         .insert({ post_id: postId, user_id: user.id });
 
@@ -276,7 +266,7 @@ export default function NewGallery() {
       return;
     }
 
-    const { error } = await supabase
+    const { error } = await db
       .from("gallery_comments")
       .insert({
         post_id: postId,
@@ -334,14 +324,13 @@ export default function NewGallery() {
 
                 <Separator />
 
-                {/* Like and Comment Section */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-4">
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => handleLike(post.id)}
-                      className={post.userHasLiked ? "text-red-500" : ""}
+                      className={post.userHasLiked ? "text-destructive" : ""}
                     >
                       <Heart
                         className={`h-4 w-4 mr-1 ${post.userHasLiked ? "fill-current" : ""}`}
@@ -358,7 +347,6 @@ export default function NewGallery() {
                     </Button>
                   </div>
 
-                  {/* Quick comment input */}
                   {user && (
                     <div className="flex gap-2">
                       <Input
@@ -384,7 +372,6 @@ export default function NewGallery() {
                     </div>
                   )}
 
-                  {/* Display recent comments */}
                   {post.comments && post.comments.length > 0 && (
                     <div className="space-y-2 max-h-32 overflow-y-auto">
                       {post.comments.slice(0, 2).map((comment) => (
@@ -455,7 +442,6 @@ export default function NewGallery() {
           </DialogContent>
         </Dialog>
 
-        {/* All Comments Dialog */}
         {selectedPost && (
           <Dialog open={!!selectedPost} onOpenChange={() => setSelectedPost(null)}>
             <DialogContent className="max-w-2xl">

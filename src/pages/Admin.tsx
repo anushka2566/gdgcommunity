@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Trash2, Check, X, Calendar } from "lucide-react";
 
+const db = supabase as any;
+
 interface GalleryPost {
   id: string;
   image_url: string;
@@ -49,7 +51,7 @@ export default function Admin() {
   }, [isAdmin]);
 
   const fetchPosts = async () => {
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from("gallery_posts")
       .select(`
         *,
@@ -68,7 +70,7 @@ export default function Admin() {
   };
 
   const fetchEvents = async () => {
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from("events")
       .select("*")
       .order("date", { ascending: false });
@@ -82,7 +84,7 @@ export default function Admin() {
   };
 
   const approvePost = async (id: string) => {
-    const { error } = await supabase
+    const { error } = await db
       .from("gallery_posts")
       .update({ approved: true })
       .eq("id", id);
@@ -97,7 +99,7 @@ export default function Admin() {
   };
 
   const deletePost = async (id: string) => {
-    const { error } = await supabase
+    const { error } = await db
       .from("gallery_posts")
       .delete()
       .eq("id", id);
@@ -112,7 +114,7 @@ export default function Admin() {
   };
 
   const deleteEvent = async (id: string) => {
-    const { error } = await supabase
+    const { error } = await db
       .from("events")
       .delete()
       .eq("id", id);
@@ -157,7 +159,6 @@ export default function Admin() {
                     {!post.approved && (
                       <Button
                         size="sm"
-                        variant="success"
                         onClick={() => approvePost(post.id)}
                       >
                         <Check className="h-4 w-4 mr-1" />
@@ -165,7 +166,7 @@ export default function Admin() {
                       </Button>
                     )}
                     {post.approved && (
-                      <span className="text-sm text-green-600 flex items-center">
+                      <span className="text-sm flex items-center text-muted-foreground">
                         <Check className="h-4 w-4 mr-1" />
                         Approved
                       </span>

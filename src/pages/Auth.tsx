@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { toast } from "sonner";
 import { z } from "zod";
 
+const db = supabase as any;
+
 const authSchema = z.object({
   email: z.string().email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
@@ -23,7 +25,6 @@ export default function Auth() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if user is already logged in
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) {
         navigate("/");
@@ -73,8 +74,7 @@ export default function Auth() {
         if (error) throw error;
 
         if (data.user) {
-          // Create profile
-          const { error: profileError } = await supabase
+          const { error: profileError } = await db
             .from("profiles")
             .insert({
               user_id: data.user.id,
