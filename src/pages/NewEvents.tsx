@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-
-const db = supabase as any;
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +11,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { toast } from "sonner";
 import { Plus, Calendar, Heart, MessageCircle, Send } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+
+const db = supabase as any;
 
 interface Event {
   id: string;
@@ -57,7 +57,7 @@ export default function NewEvents() {
   }, []);
 
   const fetchEvents = async () => {
-    const { data: eventsData, error } = await supabase
+    const { data: eventsData, error } = await db
       .from("events")
       .select("*")
       .order("date", { ascending: false });
@@ -72,11 +72,9 @@ export default function NewEvents() {
       return;
     }
 
-    // Fetch likes and comments for each event
     const eventsWithInteractions = await Promise.all(
-      eventsData.map(async (event) => {
-        // Get likes with user names
-        const { data: likesData } = await supabase
+      eventsData.map(async (event: any) => {
+        const { data: likesData } = await db
           .from("event_likes")
           .select("user_id, profiles(display_name)")
           .eq("event_id", event.id);
@@ -85,10 +83,9 @@ export default function NewEvents() {
           display_name: like.profiles?.display_name || "Member"
         })) || [];
 
-        // Check if current user has liked
         let userHasLiked = false;
         if (user) {
-          const { data: userLike } = await supabase
+          const { data: userLike } = await db
             .from("event_likes")
             .select("id")
             .eq("event_id", event.id)
@@ -97,11 +94,9 @@ export default function NewEvents() {
           userHasLiked = !!userLike;
         }
 
-        // Get comments with resilient fetching
         let commentsData: any[] = [];
         
-        // Try to fetch with profile join first
-        const { data: joinedComments, error: joinError } = await supabase
+        const { data: joinedComments, error: joinError } = await db
           .from("event_comments")
           .select(`
             id,
@@ -118,25 +113,24 @@ export default function NewEvents() {
         if (!joinError && joinedComments) {
           commentsData = joinedComments;
         } else {
-          // Fallback: fetch comments without join and merge profiles separately
-          const { data: plainComments } = await supabase
+          const { data: plainComments } = await db
             .from("event_comments")
             .select("id, comment, created_at, user_id")
             .eq("event_id", event.id)
             .order("created_at", { ascending: false });
 
           if (plainComments && plainComments.length > 0) {
-            const userIds = [...new Set(plainComments.map((c) => c.user_id))];
-            const { data: profiles } = await supabase
+            const userIds = [...new Set(plainComments.map((c: any) => c.user_id))];
+            const { data: profiles } = await db
               .from("profiles")
               .select("user_id, display_name")
               .in("user_id", userIds);
 
             const profileMap = new Map(
-              profiles?.map((p) => [p.user_id, p.display_name]) || []
+              profiles?.map((p: any) => [p.user_id, p.display_name]) || []
             );
 
-            commentsData = plainComments.map((c) => ({
+            commentsData = plainComments.map((c: any) => ({
               ...c,
               profiles: {
                 display_name: profileMap.get(c.user_id) || "Member",
@@ -171,9 +165,7 @@ export default function NewEvents() {
     try {
       let imageUrl = null;
 
-      // Upload image if provided
       if (imageFile) {
-        // Validate file size (10MB)
         if (imageFile.size > 10 * 1024 * 1024) {
           toast.error("Image must be less than 10MB");
           setSubmitting(false);
@@ -194,7 +186,6 @@ export default function NewEvents() {
           return;
         }
 
-        // Get public URL
         const { data: { publicUrl } } = supabase.storage
           .from('event-images')
           .getPublicUrl(fileName);
@@ -202,15 +193,13 @@ export default function NewEvents() {
         imageUrl = publicUrl;
       }
 
-      // Create event
-      const { error } = await supabase
+      const { error } = await db
         .from("events")
         .insert({
           title,
           date,
           description,
           image_url: imageUrl,
-          created_by: user.id,
         });
 
       if (error) {
@@ -242,16 +231,14 @@ export default function NewEvents() {
     const event = events.find((e) => e.id === eventId);
     if (!event) return;
 
-    // Ensure user has a profile
-    const { data: existingProfile } = await supabase
+    const { data: existingProfile } = await db
       .from("profiles")
       .select("id")
       .eq("user_id", user.id)
       .single();
 
     if (!existingProfile) {
-      // Create profile if it doesn't exist
-      await supabase
+      await db
         .from("profiles")
         .insert({
           user_id: user.id,
@@ -261,8 +248,7 @@ export default function NewEvents() {
     }
 
     if (event.userHasLiked) {
-      // Unlike
-      const { error } = await supabase
+      const { error } = await db
         .from("event_likes")
         .delete()
         .eq("event_id", eventId)
@@ -272,8 +258,7 @@ export default function NewEvents() {
         fetchEvents();
       }
     } else {
-      // Like
-      const { error } = await supabase
+      const { error } = await db
         .from("event_likes")
         .insert({ event_id: eventId, user_id: user.id });
 
@@ -295,16 +280,14 @@ export default function NewEvents() {
       return;
     }
 
-    // Ensure user has a profile
-    const { data: existingProfile } = await supabase
+    const { data: existingProfile } = await db
       .from("profiles")
       .select("id")
       .eq("user_id", user.id)
       .single();
 
     if (!existingProfile) {
-      // Create profile if it doesn't exist
-      await supabase
+      await db
         .from("profiles")
         .insert({
           user_id: user.id,
@@ -313,7 +296,7 @@ export default function NewEvents() {
         });
     }
 
-    const { error } = await supabase
+    const { error } = await db
       .from("event_comments")
       .insert({
         event_id: eventId,
@@ -371,14 +354,13 @@ export default function NewEvents() {
                 
                 <Separator className="animate-fade-in" />
 
-                {/* Like and Comment Section */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-4">
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => handleLike(event.id)}
-                      className={event.userHasLiked ? "text-red-500" : ""}
+                      className={event.userHasLiked ? "text-destructive" : ""}
                     >
                       <Heart
                         className={`h-4 w-4 mr-1 ${event.userHasLiked ? "fill-current" : ""}`}
@@ -408,7 +390,6 @@ export default function NewEvents() {
                     </Button>
                   </div>
 
-                  {/* Quick comment input */}
                   {user && (
                     <div className="flex gap-2">
                       <Input
@@ -434,7 +415,6 @@ export default function NewEvents() {
                     </div>
                   )}
 
-                  {/* Display recent comments */}
                   {event.comments && event.comments.length > 0 && (
                     <div className="space-y-2 max-h-32 overflow-y-auto">
                       {event.comments.slice(0, 3).map((comment) => (
@@ -467,7 +447,6 @@ export default function NewEvents() {
           </div>
         )}
 
-        {/* Create Event Dialog */}
         <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
           <DialogContent>
             <DialogHeader>
@@ -524,7 +503,6 @@ export default function NewEvents() {
           </DialogContent>
         </Dialog>
 
-        {/* All Comments Dialog */}
         {selectedEvent && (
           <Dialog open={!!selectedEvent} onOpenChange={() => setSelectedEvent(null)}>
             <DialogContent className="max-w-2xl">
@@ -552,7 +530,6 @@ export default function NewEvents() {
           </Dialog>
         )}
 
-        {/* Likes Dialog */}
         {selectedEventForLikes && (
           <Dialog open={showLikesDialog} onOpenChange={setShowLikesDialog}>
             <DialogContent>
