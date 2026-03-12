@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+
+const db = supabase as any;
 import { User, Session } from "@supabase/supabase-js";
 
 export function useAuth() {
