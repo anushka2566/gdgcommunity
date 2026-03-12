@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-
-const db = supabase as any;
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { z } from "zod";
+
+const db = supabase as any;
 
 const authSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -25,7 +25,6 @@ export default function Auth() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if user is already logged in
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session) {
         navigate("/");
@@ -75,8 +74,7 @@ export default function Auth() {
         if (error) throw error;
 
         if (data.user) {
-          // Create profile
-          const { error: profileError } = await supabase
+          const { error: profileError } = await db
             .from("profiles")
             .insert({
               user_id: data.user.id,
