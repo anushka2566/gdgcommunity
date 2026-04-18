@@ -1,73 +1,101 @@
-# Welcome to your Lovable project
+# 🌐 GDG Community Website
 
-## Project info
+A full-stack community platform built to manage events, share posts, and enable real-time interaction within a developer community.
 
-**URL**: https://lovable.dev/projects/ca703621-f9b5-4d4b-a291-2a8ca8ef7969
+---
 
-## How can I edit this code?
+## 🚀 Live Demo
+🔗 https://your-portfolio-link.vercel.app
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## 📌 Overview
+This project is designed for a developer community (GDG) to:
+- Create and manage events  
+- Share posts and updates  
+- Interact through likes and comments  
+- Build an engaging and interactive platform  
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/ca703621-f9b5-4d4b-a291-2a8ca8ef7969) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## ✨ Features
 
-**Use your preferred IDE**
+### 🔹 Events Section
+- Add multiple events dynamically  
+- Real-time comments for each event  
+- Form reset after submission  
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 🔹 Gallery Section
+- Add posts with image and caption  
+- Like ❤️ functionality with real-time count  
+- Comment 💬 system per post  
+- Displays latest posts first  
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### 🔹 About Section
+- GDG branding with logo  
+- LinkedIn & Instagram integration  
+- Responsive layout  
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+---
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 🛠️ Tech Stack
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+- **Frontend:** React, Vite, JavaScript, HTML, CSS  
+- **Styling:** Tailwind CSS  
+- **Backend / Database:** Supabase  
+- **Deployment:** Vercel  
+- **Tools:** Git, VS Code  
+
+---
+
+## 📁 Project Structure
+gdg-community/
+│
+├── public/                     # Static assets (images, favicon)
+│
+├── src/                        # Main source code
+│   ├── components/             # Reusable UI components
+│   ├── pages/                  # Pages (Events, Gallery, About)
+│   ├── services/               # API & Supabase logic
+│   ├── utils/                  # Helper functions
+│   ├── hooks/                  # Custom React hooks (optional)
+│   └── assets/                 # Images, icons
+│
+├── supabase/                   # Backend configuration
+│   ├── functions/              # Edge functions
+│   ├── migrations/             # Database schema
+│   └── config.toml             # Supabase config
+│
+├── .env                        # Environment variables (not pushed)
+├── .gitignore                  # Ignored files
+├── package.json                # Dependencies
+├── package-lock.json           # Lock file
+├── vite.config.ts              # Vite config
+├── tailwind.config.ts          # Tailwind config
+├── postcss.config.js           # PostCSS config
+├── index.html                  # Entry HTML
+└── README.md                   # Documentation
+
+---
+
+## ⚙️ Key Functionalities
+
+- Dynamic rendering of events and posts  
+- Real-time updates for likes and comments  
+- Database integration using Supabase  
+- Form validation and reset handling  
+- Fully responsive design  
+
+---
+
+## 📦 Installation
+
+```bash
+git clone https://github.com/anushka2566/gdgcommunity.git
+cd gdgcommunity
+npm install
 npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/ca703621-f9b5-4d4b-a291-2a8ca8ef7969) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
