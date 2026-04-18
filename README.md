@@ -5,9 +5,7 @@ A full-stack community platform built to manage events, share posts, and enable 
 ---
 
 ## 🚀 Live Demo
-🔗 https://your-portfolio-link.vercel.app
-
----
+🔗 https://gdgcommunity.vercel.app
 
 ## 📌 Overview
 This project is designed for a developer community (GDG) to:
@@ -48,41 +46,9 @@ This project is designed for a developer community (GDG) to:
 - **Styling:** Tailwind CSS  
 - **Backend / Database:** Supabase  
 - **Deployment:** Vercel  
-- **Tools:** Git, VS Code  
+- **Tools:** Git, VS Code
 
----
-
-## 📁 Project Structure
-gdg-community/
-│
-├── public/                     # Static assets (images, favicon)
-│
-├── src/                        # Main source code
-│   ├── components/             # Reusable UI components
-│   ├── pages/                  # Pages (Events, Gallery, About)
-│   ├── services/               # API & Supabase logic
-│   ├── utils/                  # Helper functions
-│   ├── hooks/                  # Custom React hooks (optional)
-│   └── assets/                 # Images, icons
-│
-├── supabase/                   # Backend configuration
-│   ├── functions/              # Edge functions
-│   ├── migrations/             # Database schema
-│   └── config.toml             # Supabase config
-│
-├── .env                        # Environment variables (not pushed)
-├── .gitignore                  # Ignored files
-├── package.json                # Dependencies
-├── package-lock.json           # Lock file
-├── vite.config.ts              # Vite config
-├── tailwind.config.ts          # Tailwind config
-├── postcss.config.js           # PostCSS config
-├── index.html                  # Entry HTML
-└── README.md                   # Documentation
-
----
-
-## ⚙️ Key Functionalities
+  ## ⚙️ Key Functionalities
 
 - Dynamic rendering of events and posts  
 - Real-time updates for likes and comments  
@@ -92,10 +58,36 @@ gdg-community/
 
 ---
 
-## 📦 Installation
+## 📁 Project Structure
 
-```bash
-git clone https://github.com/anushka2566/gdgcommunity.git
-cd gdgcommunity
-npm install
-npm run dev
+```text
+gdg-community/
+│
+├── public/                 # Static assets (images, favicon)
+│
+├── src/                    # Main source code
+│   ├── components/         # Reusable UI components
+│   ├── pages/              # Pages (Events, Gallery, About)
+│   ├── services/           # API & Supabase logic
+│   ├── utils/              # Helper functions
+│   ├── hooks/              # Custom React hooks (optional)
+│   └── assets/             # Images, icons
+│
+├── supabase/               # Backend configuration
+│   ├── functions/          # Edge functions
+│   ├── migrations/         # Database schema
+│   └── config.toml         # Supabase config
+│
+├── .env                    # Environment variables (not pushed)
+├── .gitignore              # Ignored files
+├── package.json            # Dependencies
+├── package-lock.json       # Lock file
+├── vite.config.ts          # Vite config
+├── tailwind.config.ts      # Tailwind config
+├── postcss.config.js       # PostCSS config
+├── index.html              # Entry HTML
+└── README.md               # Documentation
+
+
+
+
